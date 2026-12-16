@@ -1,6 +1,6 @@
 return {
     name = "pokereader",
     fullname = "PokeReader",
-    description = "Capture pokemons enquanto lê e preencha sua pokedex para se tornar o maior mestre ou mestra pokemon do universo.",
+    description = "Catch Pokémon while you read and fill up your Pokédex to become the greatest Pokémon Master in the universe.",
     version = "0.2",
 }
