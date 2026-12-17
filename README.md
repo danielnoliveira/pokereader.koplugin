@@ -53,10 +53,8 @@ Take a look at PokéReader in action:
 | ![General Status](readme_images/general_status.png) | ![Pokédex](readme_images/pokedex.png) |
 | **Pokémon Details** | **Achievements** |
 | ![Pokémon Details](readme_images/pokemon_details.png) | ![Achievements](readme_images/achievements.png) |
-
-### Home
-
-![PokéReader Home](readme_images/home.png)
+| **Home** | **Settings** |
+| ![PokéReader Home](readme_images/home.png) | ![Settings](readme_images/settings.png) |
 
 
 ## How it works

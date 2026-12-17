@@ -52,10 +52,8 @@ Confira o PokéReader em funcionamento:
 | ![Status Geral](readme_images/general_status.png) | ![Pokédex](readme_images/pokedex.png) |
 | **Detalhes do Pokémon** | **Conquistas** |
 | ![Detalhes do Pokémon](readme_images/pokemon_details.png) | ![Conquistas](readme_images/achievements.png) |
-
-### Tela Inicial
-
-![Tela Inicial do PokéReader](readme_images/home.png)
+| **Tela inicial** | **Configurações** |
+| ![Tela Inicial do PokéReader](readme_images/home.png) | ![Configurações](readme_images/settings.png) |
 
 
 ## Como funciona
