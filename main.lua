@@ -19,8 +19,10 @@ local InputContainer  = require("ui/widget/container/inputcontainer")
 local Screen          = require("device").screen
 local Font          = require("ui/font")
 local HorizontalSpan = require("ui/widget/horizontalspan")
+local VerticalGroup = require("ui/widget/verticalgroup")
+local VerticalSpan = require("ui/widget/verticalspan")
 local Blitbuffer = require("ffi/blitbuffer")
-local _ = require("gettext")
+local _ = require("localizer")
 
 local Pokereader = WidgetContainer:extend{
     name = "pokereader",
@@ -38,25 +40,25 @@ local INTERVAL_OPTIONS = {
 }
 
 local ACHIEVEMENTS = {
-    { id = "capture_1", title = _("First Partner"), target = 1 },
-    { id = "capture_10", title = _("Beginner Trainer"), target = 10 },
-    { id = "capture_25", title = _("Collector"), target = 25 },
-    { id = "capture_50", title = _("Experienced Trainer"), target = 50 },
-    { id = "capture_100", title = _("Pokémon Veteran"), target = 100 },
-    { id = "capture_200", title = _("Specialist"), target = 200 },
-    { id = "capture_300", title = _("Regional Master"), target = 300 },
-    { id = "capture_400", title = _("Grand Collector"), target = 400 },
-    { id = "capture_500", title = _("Legendary Trainer"), target = 500 },
-    { id = "capture_600", title = _("Pokémon Explorer"), target = 600 },
-    { id = "capture_700", title = _("Diversity Master"), target = 700 },
-    { id = "capture_800", title = _("Pokédex Guardian"), target = 800 },
-    { id = "capture_900", title = _("Almost a Legend"), target = 900 },
-    { id = "capture_1000", title = _("Extraordinary Collection"), target = 1000 },
-    { id = "pokemon_master", title = _("Pokémon Master"), target = 0 },
-    { id = "pages_100", title = _("Curious Reader"), target = 100, field = "pages" },
-    { id = "pages_1000", title = _("Relentless Reader"), target = 1000, field = "pages" },
-    { id = "pages_5000", title = _("Walking Library"), target = 5000, field = "pages" },
-    { id = "get_all_achievements", title = _("Supreme PokéReader Master"), target = 0, field = "achievements" },
+    { id = "capture_1", title = "First Partner", target = 1 },
+    { id = "capture_10", title = "Beginner Trainer", target = 10 },
+    { id = "capture_25", title = "Collector", target = 25 },
+    { id = "capture_50", title = "Experienced Trainer", target = 50 },
+    { id = "capture_100", title = "Pokémon Veteran", target = 100 },
+    { id = "capture_200", title = "Specialist", target = 200 },
+    { id = "capture_300", title = "Regional Master", target = 300 },
+    { id = "capture_400", title = "Grand Collector", target = 400 },
+    { id = "capture_500", title = "Legendary Trainer", target = 500 },
+    { id = "capture_600", title = "Pokémon Explorer", target = 600 },
+    { id = "capture_700", title = "Diversity Master", target = 700 },
+    { id = "capture_800", title = "Pokédex Guardian", target = 800 },
+    { id = "capture_900", title = "Almost a Legend", target = 900 },
+    { id = "capture_1000", title = "Extraordinary Collection", target = 1000 },
+    { id = "pokemon_master", title = "Pokémon Master", target = 0 },
+    { id = "pages_100", title = "Curious Reader", target = 100, field = "pages" },
+    { id = "pages_1000", title = "Relentless Reader", target = 1000, field = "pages" },
+    { id = "pages_5000", title = "Walking Library", target = 5000, field = "pages" },
+    { id = "get_all_achievements", title = "Supreme PokéReader Master", target = 0, field = "achievements" },
     -- { id = "team_full", title = "Time Completo", target = 6, field = "team" },
     -- { id = "level_10", title = "Treinamento Intenso", target = 10, field = "highest_level" },
 }
@@ -224,6 +226,10 @@ function Pokereader:init()
         encounter_interval = DEFAULT_INTERVAL,
         capture_mode = "automatic",
     })
+
+    if self.config.language and self.config.language ~= "" then
+        _.setLanguage(self.config.language)
+    end
 
     self.progress_dir = DataStorage:getDataDir() .. "/data/pokereader"
     self.progress_file = self.progress_dir .. "/pokemon_progress.lua"
@@ -615,7 +621,7 @@ function Pokereader:checkAchievements()
 
                 UIManager:show(InfoMessage:new{
                     text = _("ACHIEVEMENT UNLOCKED!") .. "\n\n"
-                        .. achievement.title,
+                        .. _(achievement.title),
                 })
             end
         end
@@ -636,7 +642,7 @@ function Pokereader:checkAchievements()
 
             UIManager:show(InfoMessage:new{
                 text = _("ACHIEVEMENT UNLOCKED!") .. "\n\n"
-                    .. achievement.title,
+                    .. _(achievement.title),
             })
         end
     end
@@ -672,36 +678,150 @@ function Pokereader:capturePokemon(pokemon)
     self:checkAchievements()
     self:save()
 
-    if existing then
-        UIManager:show(InfoMessage:new{
-            text = string.format(
-                _("A %s appeared!"),
-                self:getPokemonName(key)
-            ) .. "\n\n"
-                .. _("You already own this Pokémon.")
-                .. "\n\n"
-                .. string.format(
-                    _("Copies: %d"),
-                    self.data.pokemon[key].copies
-                ),
-        })
-    else
-        UIManager:show(InfoMessage:new{
-            text = _("NEW POKÉMON!") .. "\n\n"
-                .. self:getPokemonName(key) .. "\n"
-                .. string.format(_("No. %d"), pokemon.id) .. "\n"
-                .. string.format(
-                    _("Form: %s"),
-                    pokemonFormLabel(pokemon.form)
-                ) .. "\n\n"
-                .. _("New Pokémon added to your Pokédex. Congratulations!")
-                .. "\n\n"
-                .. string.format(_("Level: %d"), 1)
-                .. "\n"
-                .. string.format(_("XP: %d"), 0),
-        })
+    -- Localiza o sprite.
+    local spritePath = self:getSpritePath(pokemon)
+    local hasSprite = false
+
+    if spritePath then
+        local f = io.open(spritePath, "rb")
+        if f then
+            f:close()
+            hasSprite = true
+        end
     end
+
+    -- Monta título e informações.
+    local title
+    local info
+
+    if existing then
+        title = _("POKÉMON ALREADY OWNED")
+
+        info = self:getPokemonName(key)
+            .. "\n"
+            .. string.format(_("No. %d"), pokemon.id)
+            .. "\n\n"
+            .. _("You already own this Pokémon.")
+            .. "\n\n"
+            .. string.format(
+                _("Copies: %d"),
+                self.data.pokemon[key].copies
+            )
+    else
+        title = _("NEW POKÉMON!")
+
+        info = self:getPokemonName(key)
+            .. "\n"
+            .. string.format(_("No. %d"), pokemon.id)
+            .. "\n"
+            .. string.format(
+                _("Form: %s"),
+                pokemonFormLabel(pokemon.form)
+            )
+            .. "\n\n"
+            .. _("New Pokémon added to your Pokédex. Congratulations!")
+            .. "\n\n"
+            .. string.format(_("Level: %d"), 1)
+            .. "\n"
+            .. string.format(_("XP: %d"), 0)
+    end
+
+    -- Conteúdo vertical: título, sprite e informações.
+    local content
+
+    if hasSprite then
+        content = VerticalGroup:new{
+            align = "center",
+
+            TextBoxWidget:new{
+                text = title,
+                face = Font:getFace("cfont", 20),
+                width = Screen:scaleBySize(280),
+            },
+
+            VerticalSpan:new{
+                height = Screen:scaleBySize(12),
+            },
+
+            ImageWidget:new{
+                file = spritePath,
+                width = Screen:scaleBySize(180),
+                height = Screen:scaleBySize(180),
+                alpha = true,
+            },
+
+            VerticalSpan:new{
+                height = Screen:scaleBySize(12),
+            },
+
+            TextBoxWidget:new{
+                text = info,
+                face = Font:getFace("cfont", 16),
+                width = Screen:scaleBySize(280),
+            },
+        }
+    else
+        content = VerticalGroup:new{
+            align = "center",
+
+            TextBoxWidget:new{
+                text = title,
+                face = Font:getFace("cfont", 20),
+                width = Screen:scaleBySize(280),
+            },
+
+            VerticalSpan:new{
+                height = Screen:scaleBySize(12),
+            },
+
+            TextBoxWidget:new{
+                text = info,
+                face = Font:getFace("cfont", 16),
+                width = Screen:scaleBySize(280),
+            },
+        }
+    end
+
+    -- Cria o diálogo.
+    local dialog = InputContainer:new{
+        dimen = Screen:getSize(),
+    }
+
+    dialog[1] = CenterContainer:new{
+        dimen = Screen:getSize(),
+
+        FrameContainer:new{
+            padding = Screen:scaleBySize(12),
+            margin = Screen:scaleBySize(4),
+            background = Blitbuffer.COLOR_WHITE,
+
+            -- IMPORTANTE: conteúdo como argumento posicional.
+            content,
+        },
+    }
+
+    -- Tocar na tela fecha o diálogo.
+    dialog:registerTouchZones({
+        {
+            id = "close",
+            ges = "tap",
+            screen_zone = {
+                ratio_x = 0,
+                ratio_y = 0,
+                ratio_w = 1,
+                ratio_h = 1,
+            },
+            handler = function()
+                UIManager:close(dialog)
+                return true
+            end,
+        },
+    })
+
+    UIManager:show(dialog)
+    UIManager:setDirty(dialog, "full")
 end
+
 
 function Pokereader:processEncounter()
     self.data.pages_since_encounter = 0
@@ -771,6 +891,7 @@ function Pokereader:showMenu(title, items)
     self.menu_instance = Menu:new{
         title = title,
         item_table = items,
+        is_popout = false,
     }
 
     UIManager:show(self.menu_instance)
@@ -786,23 +907,23 @@ function Pokereader:showMainMenu()
         --     callback = function() self:showTeam() end,
         -- },
         {
-            text = "General status",
+            text = _("General status"),
             callback = function() self:showGeneralStatus() end,
         },
         {
-            text = "Pokédex",
+            text = _("Pokédex"),
             callback = function() self:showPokedex() end,
         },
         {
-            text = "Settings",
+            text = _("Settings"),
             callback = function() self:showSettings() end,
         },
         {
-            text = "Achievements",
+            text = _("Achievements"),
             callback = function() self:showAchievements() end,
         },
         {
-            text = "Help",
+            text = _("Help"),
             callback = function() self:showHelp() end,
         },
     })
@@ -1038,6 +1159,7 @@ function Pokereader:showGeneralStatus()
     })
 end
 
+
 function Pokereader:showPokemonDetails(pokemon)
     local progress   = self.data.pokemon[pokemonKey(pokemon)]
     local registered = progress ~= nil
@@ -1101,26 +1223,33 @@ function Pokereader:showPokemonDetails(pokemon)
     local textWidget = TextBoxWidget:new{
         text  = info,
         face  = Font:getFace("cfont", 16),
-        width = Screen:scaleBySize(300),
+        width = Screen:scaleBySize(280),
     }
 
     local content
+
     if hasSprite then
-        content = HorizontalGroup:new{
+        content = VerticalGroup:new{
             align = "center",
+
             ImageWidget:new{
                 file   = spritePath,
-                width  = Screen:scaleBySize(144),
-                height = Screen:scaleBySize(144),
-                alpha  = true
+                width  = Screen:scaleBySize(180),
+                height = Screen:scaleBySize(180),
+                alpha  = true,
             },
-            HorizontalSpan:new{
-                width = Screen:scaleBySize(12)
+
+            VerticalSpan:new{
+                height = Screen:scaleBySize(12),
             },
+
             textWidget,
         }
     else
-        content = textWidget
+        content = VerticalGroup:new{
+            align = "center",
+            textWidget,
+        }
     end
 
     local dialog = InputContainer:new{
@@ -1129,8 +1258,9 @@ function Pokereader:showPokemonDetails(pokemon)
 
     dialog[1] = CenterContainer:new{
         dimen = Screen:getSize(),
+
         FrameContainer:new{
-            padding    = Screen:scaleBySize(8),
+            padding    = Screen:scaleBySize(12),
             margin     = Screen:scaleBySize(4),
             background = Blitbuffer.COLOR_WHITE,
             content,
@@ -1158,6 +1288,7 @@ function Pokereader:showPokemonDetails(pokemon)
     UIManager:show(dialog)
     UIManager:setDirty(dialog, "full")
 end
+
 
 
 function Pokereader:showPokedex()
@@ -1283,32 +1414,34 @@ function Pokereader:showSettings()
         enabled = false,
     })
 
-    -- table.insert(items, {
-    --     text = _("Language"),
-    --     sub_item_table = (function()
-    --         local options = {}
+    table.insert(items, {
+        text = _("Language"),
+        sub_item_table = (function()
+            local options = {}
 
-    --         for key, language in ipairs(LANGUAGE_OPTIONS) do
-    --             table.insert(options, {
-    --                 text = language.name,
-    --                 radio = true,
-    --                 checked_func = function()
-    --                     return (self.config.language or "en") == language.code
-    --                 end,
-    --                 callback = function()
-    --                     self.config.language = language.code
-    --                     self:save()
+            for key, language in ipairs(LANGUAGE_OPTIONS) do
+                table.insert(options, {
+                    text = language.name,
+                    radio = true,
+                    checked_func = function()
+                        return (self.config.language or "en") == language.code
+                    end,
+                    callback = function()
+                        _.setLanguage(language.code)
+                        self.config.language = language.code
+                        
+                        self:save()
 
-    --                     UIManager:show(InfoMessage:new{
-    --                         text = _("Language changed. Restart PokéReader to apply.")
-    --                     })
-    --                 end,
-    --             })
-    --         end
+                        UIManager:show(InfoMessage:new{
+                            text = _("Language changed. Restart PokéReader to apply.")
+                        })
+                    end,
+                })
+            end
 
-    --         return options
-    --     end)(),
-    -- })
+            return options
+        end)(),
+    })
 
     -- table.insert(items, {
     --     text = _("Capture with 3 attempts: coming soon"),

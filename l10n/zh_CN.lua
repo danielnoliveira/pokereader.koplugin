@@ -1,5 +1,5 @@
 -- PokéReader translations
--- Language: en
+-- Language: zh_CN
 
 return {
     ["PokéReader"] = "PokéReader",

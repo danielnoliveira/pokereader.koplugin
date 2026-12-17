@@ -42,6 +42,22 @@ analisado não faz chamadas de rede.
 -   **Configurações.** Ajuste o intervalo entre encontros e escolha uma
     preferência de idioma nas configurações do plugin.
 
+    
+## Capturas de tela
+
+Confira o PokéReader em funcionamento:
+
+| Status Geral | Pokédex |
+|:---:|:---:|
+| ![Status Geral](readme_images/general_status.png) | ![Pokédex](readme_images/pokedex.png) |
+| **Detalhes do Pokémon** | **Conquistas** |
+| ![Detalhes do Pokémon](readme_images/pokemon_details.png) | ![Conquistas](readme_images/achievements.png) |
+
+### Tela Inicial
+
+![Tela Inicial do PokéReader](readme_images/home.png)
+
+
 ## Como funciona
 
 O PokéReader acompanha os eventos de atualização de página do KOReader
@@ -226,6 +242,46 @@ testadas. A compatibilidade deve ser confirmada no modelo e na versão do
 KOReader usados. Se encontrar um problema, abra uma
 [Issue](../../issues) e inclua a versão do KOReader, o modelo do
 dispositivo e, quando possível, o arquivo `crash.log`.
+
+
+## Roadmap
+
+O PokéReader é um projeto experimental, e existem muitas possibilidades para expandir a experiência de leitura e coleção. Confira algumas ideias que estão sendo consideradas para futuras atualizações.
+
+### 🎨 Interface e Experiência do Usuário
+- [ ] Melhorias na interface e na experiência de navegação pelos menus e telas do plugin.
+- [ ] Mais feedback visual durante encontros, capturas e conquistas.
+- [ ] Novas opções de personalização.
+
+### ✨ Variantes de Pokémon
+- [ ] Encontros com Pokémon Shiny, incluindo sprites próprios e raridade diferenciada.
+- [ ] Encontros especiais e novas variantes colecionáveis.
+
+### 🌍 Sistema Dinâmico de Encontros
+- [ ] Encontros baseados no horário: diferentes Pokémon dependendo do período do dia.
+- [ ] Encontros influenciados pelo clima.
+- [ ] Encontros influenciados pelas fases da lua.
+- [ ] Encontros especiais durante feriados, eventos sazonais e datas comemorativas.
+- [ ] Novas regras e condições para o aparecimento de Pokémon.
+
+### ⚔️ Sistema de Times e Progressão
+- [ ] Formação e gerenciamento de times Pokémon.
+- [ ] Evolução de níveis e ganho de XP com base nas páginas lidas.
+- [ ] Novas mecânicas de progressão e bônus para os times.
+- [ ] Mais possibilidades de utilização dos Pokémon coletados.
+
+### 📚 Integração com a Estante
+- [ ] Integração com a estante de livros do KOReader.
+- [ ] Exibição dos Pokémon favoritos como ornamentos decorativos nas capas dos livros ou elementos da estante.
+- [ ] Personalização dos Pokémon exibidos e de suas posições.
+
+### 🏆 Sistema de Batalhas (Ideia de Longo Prazo)
+- [ ] Explorar a possibilidade de implementar um sistema de batalhas por turnos.
+- [ ] Utilizar Pokémon coletados e a composição do time nas batalhas.
+- [ ] Introduzir recompensas e progressão relacionadas às batalhas.
+
+> **Nota:** este roadmap apresenta possíveis direções futuras para o projeto, não funcionalidades confirmadas ou compromissos de lançamento. As prioridades e o escopo podem mudar conforme o desenvolvimento evolui.
+
 
 ## Limitações conhecidas
 

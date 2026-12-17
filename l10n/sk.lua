@@ -1,5 +1,5 @@
 -- PokéReader translations
--- Language: en
+-- Language: sk
 
 return {
     ["PokéReader"] = "PokéReader",

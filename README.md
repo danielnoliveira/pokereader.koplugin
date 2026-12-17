@@ -43,6 +43,22 @@ for this release does not make network requests.
 -   **Settings.** Adjust the page interval between encounters and choose
     a language preference in the plugin settings.
 
+
+## Screenshots
+
+Take a look at PokéReader in action:
+
+| General Status | Pokédex |
+|:---:|:---:|
+| ![General Status](readme_images/general_status.png) | ![Pokédex](readme_images/pokedex.png) |
+| **Pokémon Details** | **Achievements** |
+| ![Pokémon Details](readme_images/pokemon_details.png) | ![Achievements](readme_images/achievements.png) |
+
+### Home
+
+![PokéReader Home](readme_images/home.png)
+
+
 ## How it works
 
 PokéReader listens to KOReader's page-update events while a document is
@@ -223,6 +239,46 @@ KOReader-version test matrix. Compatibility should be confirmed on the
 device and KOReader version you use. If you encounter a problem, open an
 [Issue](../../issues) and include your KOReader version, device model,
 and, if possible, `crash.log`.
+
+
+## Roadmap
+
+PokéReader is an experimental project, and there are many possibilities to expand the reading and collecting experience. Here are some ideas being considered for future updates.
+
+### 🎨 User Interface
+- [ ] UI and UX improvements across plugin menus and screens.
+- [ ] More visual feedback for encounters, catches, and achievements.
+- [ ] Additional customization options.
+
+### ✨ Pokémon Variants
+- [ ] Shiny Pokémon encounters, with their own sprites and rarity.
+- [ ] Special encounters and collectible variants.
+
+### 🌍 Dynamic Encounter System
+- [ ] Time-based encounters: different Pokémon depending on the time of day.
+- [ ] Weather-based encounters.
+- [ ] Moon phase-based encounters.
+- [ ] Special encounters during holidays, seasonal events, and specific dates.
+- [ ] Additional encounter rules and conditions.
+
+### ⚔️ Team and Progression System
+- [ ] Pokémon team formation and management.
+- [ ] Level and XP progression based on pages read.
+- [ ] Different progression mechanics and team bonuses.
+- [ ] More meaningful uses for collected Pokémon.
+
+### 📚 Bookshelf Integration
+- [ ] Integration with KOReader's bookshelf.
+- [ ] Display favorite Pokémon as decorative ornaments on book covers or bookshelf elements.
+- [ ] Customizable Pokémon decorations and placements.
+
+### 🏆 Battle System (Long-term Idea)
+- [ ] Explore the possibility of a turn-based battle system.
+- [ ] Use collected Pokémon and team composition in battles.
+- [ ] Introduce rewards and progression tied to battles.
+
+> **Note:** This roadmap represents possible future directions, not confirmed features or release commitments. Priorities and scope may change as the project evolves.
+
 
 ## Known limitations
 
