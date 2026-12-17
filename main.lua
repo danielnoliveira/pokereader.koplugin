@@ -1478,6 +1478,14 @@ function Pokereader:showSettings()
         end,
     })
 
+    local plugin_path = debug.getinfo(1, "S").source:match("@(.*/)") 
+    local meta = dofile(plugin_path .. "_meta.lua")
+
+    table.insert(items, {
+        text = string.format("PokéReader v%s", meta.version),
+        enabled = false,
+    })
+
     self:showMenu(_("Settings"), items)
 end
 
